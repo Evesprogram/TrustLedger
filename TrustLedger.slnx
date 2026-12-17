@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TrustLedger.Api/TrustLedger.Api.csproj" />
+    <Project Path="src/TrustLedger.Core/TrustLedger.Core.csproj" />
+    <Project Path="src/TrustLedger.Infrastructure/TrustLedger.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TrustLedger.Tests/TrustLedger.Tests.csproj" />
+  </Folder>
+</Solution>

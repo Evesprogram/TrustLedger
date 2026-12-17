@@ -1,0 +1,6 @@
+@TrustLedger.Api_HostAddress = http://localhost:5008
+
+GET {{TrustLedger.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
