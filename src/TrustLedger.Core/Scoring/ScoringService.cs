@@ -5,11 +5,10 @@ namespace TrustLedger.Core.Scoring;
 
 public class ScoringService
 {
-    public ScoreEvent? ForDocumentVerified(ComplianceDocument doc, IEnumerable<ScoreEvent> existingEvents)
+    public ScoreEvent? ForDocumentExpired(ComplianceDocument doc, IEnumerable<ScoreEvent> existingEvents)
     {
-        var ruleCode = $"DOC_VERIFIED_{doc.Type}".ToUpperInvariant();
+        var ruleCode = $"DOC_EXPIRED_{doc.Type}".ToUpperInvariant();
 
-        // Never award the same document twice
         if (existingEvents.Any(e => e.SourceId == doc.Id && e.RuleCode == ruleCode))
             return null;
 
@@ -20,12 +19,11 @@ public class ScoringService
         {
             BusinessId = doc.BusinessId,
             RuleCode = ruleCode,
-            Points = points,
-            Reason = $"{Describe(doc.Type)} verified",
+            Points = -points,
+            Reason = $"{Describe(doc.Type)} expired (points removed until renewed)",
             SourceId = doc.Id
         };
     }
-
     public ScoreEvent? ForDocumentExpired(ComplianceDocument doc, IEnumerable<ScoreEvent> existingEvents)
     {
         var ruleCode = $"DOC_EXPIRED_{doc.Type}".ToUpperInvariant();

@@ -17,7 +17,6 @@ public static class ScoringRules
     public const int SupplierEndorsementCap = 4;      // max 20 points
     public const int CustomerEndorsementPoints = 2;
     public const int CustomerEndorsementCap = 10;     // max 20 points
-    public const int ExpiredDocumentPenalty = -10;
 
     public const int MinScore = 0;
     public const int MaxScore = 100;                  // 60 docs + 20 + 20
