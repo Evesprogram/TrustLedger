@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TrustLedger.Infrastructure.Data;
+using TrustLedger.Core.Scoring;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,16 +9,24 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<TrustLedgerDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("TrustLedger")));
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddSingleton<ScoringService>();
+
+builder.Services.AddControllers()
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(
+        new System.Text.Json.Serialization.JsonStringEnumConverter()));
+
+
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
