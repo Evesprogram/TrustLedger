@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using TrustLedger.Api.Services;
 using TrustLedger.Core.Scoring;
 using TrustLedger.Infrastructure.Data;
 using TrustLedger.Api.Services;
