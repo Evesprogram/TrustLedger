@@ -5,6 +5,7 @@
     <Project Path="src/TrustLedger.Infrastructure/TrustLedger.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <File Path="ScoringServiceTests.cs" />
     <Project Path="tests/TrustLedger.Tests/TrustLedger.Tests.csproj" />
   </Folder>
 </Solution>
